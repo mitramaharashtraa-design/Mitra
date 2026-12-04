@@ -1,0 +1,31 @@
+/* MITRA design system. Palette drawn from Warli art: rice-paste white, ink, mud earth. */
+:root {
+  --chalk: #FAF8F5; --paste: #F0ECE5; --ink: #15120F; --earth: #5A3E2B;
+  --haldi: #E3A008; --neel: #3346A8;
+  --bg: var(--chalk); --surface: #fff; --surface-2: var(--paste);
+  --text: var(--ink); --text-dim: #6B645C; --line: #E4DED5;
+  --accent: var(--neel); --accent-ink: #fff; --highlight: var(--haldi);
+  --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-pill: 999px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 40px;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+  --ease: cubic-bezier(.2,.8,.2,1);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #12100E; --surface: #1C1916; --surface-2: #26221E;
+  --text: #F3EEE7; --text-dim: #A39B90; --line: #332E29;
+  --accent: #8E9CFF; --accent-ink: #12100E; color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12100E; --surface: #1C1916; --surface-2: #26221E;
+    --text: #F3EEE7; --text-dim: #A39B90; --line: #332E29;
+    --accent: #8E9CFF; --accent-ink: #12100E; color-scheme: dark;
+  }
+}
+html { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+:focus-visible { outline: 3px solid var(--highlight); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.skeleton { background: linear-gradient(90deg,var(--surface-2),var(--line),var(--surface-2)); background-size: 200% 100%; animation: sh 1.4s infinite; border-radius: var(--r-md); }
+@keyframes sh { to { background-position: -200% 0; } }
